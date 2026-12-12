@@ -1,0 +1,276 @@
+﻿@model ALMS.Web.ViewModels.Account.RegisterViewModel
+
+@{
+    ViewData["Title"] = "Member Registration";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Member Registration - ALMS</title>
+
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #F6F8FB;
+        }
+
+        .registration-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .left-panel {
+            width: 44%;
+            background-color: #1F4E79;
+            color: white;
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .left-panel h1 {
+            font-size: 40px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .left-panel p {
+            font-size: 17px;
+            color: #D9EAF7;
+        }
+
+        .right-panel {
+            width: 56%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+        }
+
+        .registration-card {
+            background: white;
+            width: 100%;
+            max-width: 600px;
+            padding: 35px;
+            border-radius: 12px;
+            border: 1px solid #D6DEE8;
+        }
+
+        .registration-card h2 {
+            color: #1F4E79;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #1F2937;
+        }
+
+        .form-control {
+            padding: 11px;
+            border-radius: 7px;
+        }
+
+        .register-btn {
+            background-color: #1F4E79;
+            color: white;
+            padding: 12px;
+            font-weight: bold;
+            border: none;
+            border-radius: 7px;
+            width: 100%;
+        }
+
+        .register-btn:hover {
+            background-color: #163A5C;
+            color: white;
+        }
+
+        .signin-link {
+            color: #1F4E79;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @@media (max-width: 768px) {
+            .registration-container {
+                flex-direction: column;
+            }
+
+            .left-panel,
+            .right-panel {
+                width: 100%;
+            }
+
+            .left-panel {
+                padding: 30px;
+            }
+
+            .left-panel h1 {
+                font-size: 28px;
+            }
+
+            .registration-card {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="registration-container">
+
+        <div class="left-panel">
+            <h1>Advanced Library Management System</h1>
+
+            <p>
+                Create a library account to search the catalogue,
+                borrow books, and manage your reservations.
+            </p>
+        </div>
+
+        <div class="right-panel">
+
+            <div class="registration-card">
+
+                <h2>Create a Member Account</h2>
+
+                <p class="text-muted mb-4">
+                    Enter your details to register for library services.
+                </p>
+
+                <form asp-controller="Account"
+                      asp-action="Register"
+                      method="post">
+
+                    @Html.AntiForgeryToken()
+
+                    <div asp-validation-summary="ModelOnly"
+                         class="text-danger mb-3"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="FullName" class="form-label"></label>
+
+                        <input asp-for="FullName"
+                               class="form-control"
+                               placeholder="Enter your full name" />
+
+                        <span asp-validation-for="FullName"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label"></label>
+
+                        <input asp-for="Email"
+                               class="form-control"
+                               placeholder="you@example.edu" />
+
+                        <span asp-validation-for="Email"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="PhoneNumber"
+                                   class="form-label"></label>
+
+                            <input asp-for="PhoneNumber"
+                                   class="form-control"
+                                   placeholder="Enter phone number" />
+
+                            <span asp-validation-for="PhoneNumber"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Department"
+                                   class="form-label"></label>
+
+                            <input asp-for="Department"
+                                   class="form-control"
+                                   placeholder="Enter department" />
+
+                            <span asp-validation-for="Department"
+                                  class="text-danger"></span>
+                        </div>
+
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Address" class="form-label"></label>
+
+                        <input asp-for="Address"
+                               class="form-control"
+                               placeholder="Enter your address" />
+
+                        <span asp-validation-for="Address"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Password"
+                                   class="form-label"></label>
+
+                            <input asp-for="Password"
+                                   class="form-control"
+                                   placeholder="Enter password" />
+
+                            <span asp-validation-for="Password"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="ConfirmPassword"
+                                   class="form-label"></label>
+
+                            <input asp-for="ConfirmPassword"
+                                   class="form-control"
+                                   placeholder="Confirm password" />
+
+                            <span asp-validation-for="ConfirmPassword"
+                                  class="text-danger"></span>
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="register-btn">
+                        Create Account
+                    </button>
+
+                </form>
+
+                <p class="text-center mt-4">
+                    Already have an account?
+                    <a href="/Account/Login" class="signin-link">
+                        Sign In
+                    </a>
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+
+</body>
+</html>

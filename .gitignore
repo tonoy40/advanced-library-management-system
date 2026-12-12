@@ -1,0 +1,31 @@
+# .NET build files
+**/bin/
+**/obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Test results
+TestResults/
+**/TestResults/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Local development settings
+**/appsettings.Development.json
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+
+# Operating system files
+Thumbs.db
+.DS_Store
