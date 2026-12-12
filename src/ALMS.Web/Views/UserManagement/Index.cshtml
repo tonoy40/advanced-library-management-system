@@ -1,0 +1,145 @@
+﻿@model IEnumerable<ALMS.Web.Models.Identity.ApplicationUser>
+
+@{
+    ViewData["Title"] = "Manage Users";
+}
+
+<div class="container mt-4">
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success" role="alert">
+            @TempData["Success"]
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger" role="alert">
+            @TempData["Error"]
+        </div>
+    }
+    <h2 class="text-primary mb-3">Manage Users</h2>
+
+    <p class="text-muted">
+        View and manage registered users of the
+        Advanced Library Management System.
+    </p>
+
+    <div class="card shadow-sm mt-4">
+
+        <div class="card-body">
+
+            <h5 class="card-title mb-3">Registered Users</h5>
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered table-hover">
+
+                    <thead class="table-primary">
+                        <tr>
+                            <th>Full Name</th>
+                            <th>Email</th>
+                            <th>Department</th>
+                            <th>Phone</th>
+                            <th>Status</th>
+                            <th>Registration Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @foreach (var user in Model)
+                        {
+                            <tr>
+                                <td>@user.FullName</td>
+                                <td>@user.Email</td>
+                                <td>@user.Department</td>
+                                <td>@user.PhoneNumber</td>
+
+                                <td>
+                                    @if (user.IsActive)
+                                    {
+                                        <span class="badge bg-success">
+                                            Active
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger">
+                                            Suspended
+                                        </span>
+                                    }
+                                </td>
+
+                                <td>
+                                    @user.CreatedAt.ToString("dd MMM yyyy")
+                                </td>
+                                <td>
+                                    @if (user.Email != "admin@alms.local")
+                                    {
+                                        <form asp-controller="UserManagement"
+                                              asp-action="ChangeStatus"
+                                              method="post">
+
+                                            @Html.AntiForgeryToken()
+
+                                            <input type="hidden"
+                                                   name="UserId"
+                                                   value="@user.Id" />
+
+                                            <input type="hidden"
+                                                   name="IsActive"
+                                                   value="@(user.IsActive ? "false" : "true")" />
+
+                                            <label for="reason-@user.Id"
+                                                   class="form-label">
+                                                Reason
+                                            </label>
+
+                                            <input type="text"
+                                                   id="reason-@user.Id"
+                                                   name="Reason"
+                                                   class="form-control form-control-sm mb-2"
+                                                   placeholder="Enter reason"
+                                                   maxlength="500"
+                                                   required />
+
+                                            @if (user.IsActive)
+                                            {
+                                                <button type="submit"
+                                                        class="btn btn-danger btn-sm">
+                                                    Suspend
+                                                </button>
+                                            }
+                                            else
+                                            {
+                                                <button type="submit"
+                                                        class="btn btn-success btn-sm">
+                                                    Activate
+                                                </button>
+                                            }
+
+                                        </form>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">
+                                            Protected Administrator
+                                        </span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
