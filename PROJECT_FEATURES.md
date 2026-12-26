@@ -38,3 +38,7 @@
 - [ ] Administrator dashboard
 - [ ] Operational reports
 - [ ] Audit logs
+
+## Book Catalogue
+Members can search books by title, author or ISBN and check availability.
+**Status: Documented**
